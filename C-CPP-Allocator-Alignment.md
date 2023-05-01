@@ -1,3 +1,5 @@
+# The Standards
+
 C and C++ ensure even an empty structure has at least `sizeof(T) >= 1`, and gives them unique addresses short of edge cases like [EBCO](https://en.cppreference.com/w/cpp/language/ebo).
 Allocators generally treat 0 sized allocs as an unloved afterthought at best as a result.
 Additionally, `sizeof(T) > alignof(T)` is much rarer than in Rust, where [ZST](https://doc.rust-lang.org/nomicon/exotic-sizes.html#zero-sized-types-zsts)s are common.
@@ -14,3 +16,8 @@ Of note here: A successful 17 byte allocation, assuming `17 >= sizeof(max_align_
 > The order and contiguity of storage allocated by successive calls to the calloc, malloc, and realloc functions is unspecified. The pointer returned if the allocation succeeds is suitably aligned so that it may be assigned to a pointer to any type of object and then used to access such an object or an array of such objects in the space allocated (until the space is explicitly deallocated). The lifetime of an allocated object extends from the allocation until the deallocation. Each such allocation shall yield a pointer to an object disjoint from any other object. The pointer returned points to the start (lowest byte address) of the allocated space. If the space cannot be allocated, a null pointer is returned. If the size of the space requested is zero, the behavior is implementation defined: either a null pointer is returned, or the behavior is as if the size were some nonzero value, except that the returned pointer shall not be used to access an object.
 >
 > [C Standard Draft ISO/IEC 9899:TC3 § 7.20.3 Memory Functions ¶ 1](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf#page=325)
+
+# People be Funky
+
+* [malloc results are not aligned to alignof(max_align_t) emscripten-core/emscripten#10072](https://github.com/emscripten-core/emscripten/issues/10072)
+* [Default to 16-byte alignment in malloc emscripten-core/emscripten#14456](https://github.com/emscripten-core/emscripten/pull/14456)
