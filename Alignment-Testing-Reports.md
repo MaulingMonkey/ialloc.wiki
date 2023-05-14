@@ -41,3 +41,18 @@ Local               16 B                16 B
 CryptMem            16 B                16 B                
 CoTaskMem           16 B                16 B                
 ```
+
+## x86_64-unknown-linux-gnu
+```
+                         thin::Alloc         fat::Alloc
+Allocator                Alignment           Alignment
+=================================================================
+Global                                       32 B ..= 32 GiB
+Malloc                   16 B                32 B
+AlignedMalloc                                32 B ..= 32 GiB
+NewDelete                16 B                32 B
+NewDeleteArray           16 B                32 B
+NewDeleteAligned                             32 B ..= 32 GiB
+NewDeleteArrayAligned                        32 B ..= 32 GiB
+StdAllocator<char>                           16 B
+```
