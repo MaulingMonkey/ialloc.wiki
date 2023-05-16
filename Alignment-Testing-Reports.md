@@ -21,6 +21,7 @@ Global                   8 B                 8 B
 Local                    8 B                 8 B
 CryptMem                 8 B                 8 B
 CoTaskMem                8 B                 8 B
+VirtualCommit            64 KiB              64 KiB
 ```
 
 ## x86_64-pc-windows-msvc
@@ -44,6 +45,7 @@ Global                   16 B                16 B
 Local                    16 B                16 B
 CryptMem                 16 B                16 B
 CoTaskMem                16 B                16 B
+VirtualCommit            64 KiB              64 KiB
 ```
 
 ## x86_64-unknown-linux-gnu
