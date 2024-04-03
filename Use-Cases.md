@@ -10,7 +10,7 @@ As the OS must manage the allocation of a process's virtual memory - including i
 Such APIs often allocate in 4 KiB chunks at minimum.  WASM grows by 64 KiB pages.  They may or may not give control over *where* such memory allocation takes place, and let you control things like if the page can be written to.
 
 # Sub Allocators
-Allocating an entire 64 KiB page per instance of a type would be incredibly wasteful for most types.  To avoid such waste, allocators will take memory allocated by a Page Allocator and subdivide it.
+Allocating an entire 64 KiB page per instance of a type would be incredibly wasteful for most types.  To avoid such waste, many allocators will take memory allocated by a Page Allocator and subdivide it.
 
 ## Pooling Allocators
 Typically subdivide pages into a slot of fixed size.
