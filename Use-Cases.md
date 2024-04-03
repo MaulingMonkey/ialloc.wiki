@@ -24,7 +24,20 @@ Instead of slots, divide memory into exactly two adjacent regions: allocated (st
 A basic generic allocator might have a series of pooling allocators for various powers of two (8, 16, 32, 64, ...) or other vaguely exponential sequence, using the smallest pool that will fulfill a given allocation, falling back on page allocation for "huge" allocations.  This can lead to memory fragmentation issues if at one point in the program you have many allocations in one pool's size, and then later have many allocations in another pool's size.
 
 # Debug Allocators
-...
+The simplest "debug" allocator simply counts the number of alive allocations, and complains if the number is negative (must've been a double-free somewhere) or nonzero at the end of the program (must've had a memory leak.)
+
+More complicated debug allocators might:
+- Keep track of which addresses have been allocated, and are thus valid to `free(...)`
+- Overwrite or unmap freed memory to help catch use-after-free bugs.
+- Collect stack traces on allocation for diagnosing memory leaks.
+- Collect stack traces on *de*allocation to help track down what freed memory that perhaps should've remained valid.
 
 # Profiling Allocators
-...
+The simplest "profiling" allocator simply counts the number of allocated bytes, and lets the developer display it somewhere.
+
+More complicated profiling allocators might:
+- Keep track of memory fragmentation
+- Track multiple allocation categories
+- Attach file/line information to each allocation call site to allow breaking down memory allocation by call site.
+- Feed into fancy memory over time usage graphs
+- ???
