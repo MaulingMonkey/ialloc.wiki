@@ -2,6 +2,8 @@ C, C++, and Rust all treat zero sized allocations differently.
 
 Note that zero-sized types are common in Rust (`()`, `[T; 0]`, etc.) whereas C and C++ mandate `sizeof(T) >= 1`, making zero-sized types much rarer in those languages.  Additionally, Rust zero-sized allocations are typically represented as a non-unique dangling pointer, whereas C++ gives them *unique* (non-dereferenceable, but perhaps memory-consuming) non-null pointers (on success), whereas C might happily `nullptr` even for "success".
 
+Worse still: while allocating 0 bytes might succeed, *re*allocating 0 bytes *might free* (or be undefined behavior.)
+
 # C
 
 > The order and contiguity of storage allocated by successive calls to the calloc, malloc, and realloc functions is unspecified. The pointer returned if the allocation succeeds is suitably aligned so that it may be assigned to a pointer to any type of object and then used to access such an object or an array of such objects in the space allocated (until the space is explicitly deallocated). The lifetime of an allocated object extends from the allocation until the deallocation. Each such allocation shall yield a pointer to an object disjoint from any other object. The pointer returned points to the start (lowest byte address) of the allocated space. If the space cannot be allocated, a null pointer is returned. If the size of the space requested is zero, the behavior is implementation defined: either a null pointer is returned, or the behavior is as if the size were some nonzero value, except that the returned pointer shall not be used to access an object.
